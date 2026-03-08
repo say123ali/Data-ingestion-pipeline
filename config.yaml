@@ -1,0 +1,40 @@
+# ============================================================
+# SQL to NoSQL Data Ingestion Pipeline - Configuration File
+# ============================================================
+
+# --- Source SQL Database (PostgreSQL) ---
+sql:
+  host: "localhost"
+  port: 5432
+  dbname: "postgres"
+  user: "postgres"
+  password: "rani"
+  table: "clothing"
+  # Column used for ordering and checkpointing (must be unique & sortable)
+  # This should be a primary key or auto-increment column
+  order_column: "index"
+
+# --- Target NoSQL Database (MongoDB) ---
+nosql:
+  host: "localhost"
+  port: 27017
+  database: "local"
+  collection: "clothing"
+
+# --- Pipeline Settings ---
+pipeline:
+  batch_size: 500          # Number of records per batch
+  thread_count: 4          # Number of parallel worker threads
+  retry_count: 5           # Max retries per failed batch
+  retry_backoff_base: 2    # Base for exponential backoff (seconds)
+  retry_backoff_max: 60    # Maximum backoff delay (seconds)
+
+# --- Checkpoint Settings ---
+checkpoint:
+  # File path where the checkpoint (last successfully migrated ID) is stored
+  file: "checkpoint.json"
+
+# --- Logging ---
+logging:
+  level: "INFO"            # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  file: "pipeline.log"     # Log file path

@@ -1,0 +1,17 @@
+# Credentials & Config
+config.yaml
+
+# Pipeline state
+checkpoint.json
+checkpoint.json.tmp
+pipeline.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Data
+*.csv

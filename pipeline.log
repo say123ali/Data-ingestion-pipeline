@@ -1,0 +1,150 @@
+2026-03-07 18:45:04,513 [INFO] pipeline (MainThread): ============================================================
+2026-03-07 18:45:04,513 [INFO] pipeline (MainThread): SQL → NoSQL Data Ingestion Pipeline — STARTED
+2026-03-07 18:45:04,514 [INFO] pipeline (MainThread): ============================================================
+2026-03-07 18:45:04,514 [INFO] pipeline (MainThread): Config: batch_size=500  threads=4  retries=5  backoff_base=2s
+2026-03-07 18:45:04,514 [INFO] pipeline (MainThread): No checkpoint found — starting from the beginning.
+2026-03-07 18:45:08,603 [WARNING] pipeline.connectors (MainThread): PostgreSQL connection attempt 1/5 failed: connection to server at "localhost" (::1), port 5433 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+connection to server at "localhost" (127.0.0.1), port 5433 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+  — retrying in 2s …
+2026-03-07 18:45:14,726 [WARNING] pipeline.connectors (MainThread): PostgreSQL connection attempt 2/5 failed: connection to server at "localhost" (::1), port 5433 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+connection to server at "localhost" (127.0.0.1), port 5433 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+  — retrying in 4s …
+2026-03-07 18:45:22,809 [WARNING] pipeline.connectors (MainThread): PostgreSQL connection attempt 3/5 failed: connection to server at "localhost" (::1), port 5433 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+connection to server at "localhost" (127.0.0.1), port 5433 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+  — retrying in 8s …
+2026-03-07 18:45:34,926 [WARNING] pipeline.connectors (MainThread): PostgreSQL connection attempt 4/5 failed: connection to server at "localhost" (::1), port 5433 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+connection to server at "localhost" (127.0.0.1), port 5433 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+  — retrying in 16s …
+2026-03-07 18:45:55,027 [WARNING] pipeline.connectors (MainThread): PostgreSQL connection attempt 5/5 failed: connection to server at "localhost" (::1), port 5433 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+connection to server at "localhost" (127.0.0.1), port 5433 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+  — retrying in 32s …
+2026-03-07 18:46:21,070 [INFO] pipeline (MainThread): ============================================================
+2026-03-07 18:46:21,071 [INFO] pipeline (MainThread): SQL → NoSQL Data Ingestion Pipeline — STARTED
+2026-03-07 18:46:21,071 [INFO] pipeline (MainThread): ============================================================
+2026-03-07 18:46:21,072 [INFO] pipeline (MainThread): Config: batch_size=500  threads=4  retries=5  backoff_base=2s
+2026-03-07 18:46:21,072 [INFO] pipeline (MainThread): No checkpoint found — starting from the beginning.
+2026-03-07 18:46:21,339 [INFO] pipeline.connectors (MainThread): Connected to PostgreSQL (localhost:5432/postgres) on attempt 1.
+2026-03-07 18:46:21,345 [ERROR] pipeline (MainThread): Fatal error during SQL fetch: relation "clothing" does not exist
+LINE 1: SELECT * FROM "clothing" ORDER BY "index" ASC LIMIT 500
+                      ^
+Traceback (most recent call last):
+  File "C:\Users\sayalisalunkhe\Downloads\Data-Migration-Case-Study-main\Data-Migration-Case-Study-main\Case_Study_Chapter_1\pipeline.py", line 204, in run_pipeline
+    batch = fetch_batch(
+        pg_connector,
+    ...<3 lines>...
+        batch_size,
+    )
+  File "C:\Users\sayalisalunkhe\Downloads\Data-Migration-Case-Study-main\Data-Migration-Case-Study-main\Case_Study_Chapter_1\batch_processor.py", line 80, in fetch_batch
+    cur.execute(query, (batch_size,))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedTable: relation "clothing" does not exist
+LINE 1: SELECT * FROM "clothing" ORDER BY "index" ASC LIMIT 500
+                      ^
+
+2026-03-07 18:46:21,354 [INFO] pipeline.connectors (MainThread): PostgreSQL connection closed.
+2026-03-07 18:46:23,089 [INFO] pipeline (MainThread): ------------------------------------------------------------
+2026-03-07 18:46:23,090 [ERROR] pipeline (MainThread): Pipeline FINISHED WITH ERRORS. 0 records fetched, 0 records migrated in 2.0s.
+2026-03-07 18:46:23,090 [INFO] pipeline (MainThread): ------------------------------------------------------------
+2026-03-08 10:18:18,177 [INFO] pipeline (MainThread): ============================================================
+2026-03-08 10:18:18,178 [INFO] pipeline (MainThread): SQL → NoSQL Data Ingestion Pipeline — STARTED
+2026-03-08 10:18:18,178 [INFO] pipeline (MainThread): ============================================================
+2026-03-08 10:18:18,179 [INFO] pipeline (MainThread): Config: batch_size=500  threads=4  retries=5  backoff_base=2s
+2026-03-08 10:18:18,179 [INFO] pipeline (MainThread): No checkpoint found — starting from the beginning.
+2026-03-08 10:18:18,378 [INFO] pipeline.connectors (MainThread): Connected to PostgreSQL (localhost:5432/postgres) on attempt 1.
+2026-03-08 10:18:18,379 [ERROR] pipeline (MainThread): Fatal error during SQL fetch: column "index" does not exist
+LINE 1: SELECT * FROM "clothing" ORDER BY "index" ASC LIMIT 500
+                                          ^
+Traceback (most recent call last):
+  File "C:\Users\sayalisalunkhe\Downloads\Data-Migration-Case-Study-main\Data-Migration-Case-Study-main\Case_Study_Chapter_1\pipeline.py", line 204, in run_pipeline
+    batch = fetch_batch(
+        pg_connector,
+    ...<3 lines>...
+        batch_size,
+    )
+  File "C:\Users\sayalisalunkhe\Downloads\Data-Migration-Case-Study-main\Data-Migration-Case-Study-main\Case_Study_Chapter_1\batch_processor.py", line 80, in fetch_batch
+    cur.execute(query, (batch_size,))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedColumn: column "index" does not exist
+LINE 1: SELECT * FROM "clothing" ORDER BY "index" ASC LIMIT 500
+                                          ^
+
+2026-03-08 10:18:18,416 [INFO] pipeline.connectors (MainThread): PostgreSQL connection closed.
+2026-03-08 10:18:20,218 [INFO] pipeline (MainThread): ------------------------------------------------------------
+2026-03-08 10:18:20,219 [ERROR] pipeline (MainThread): Pipeline FINISHED WITH ERRORS. 0 records fetched, 0 records migrated in 2.0s.
+2026-03-08 10:18:20,219 [INFO] pipeline (MainThread): ------------------------------------------------------------
+2026-03-08 10:22:04,237 [INFO] pipeline (MainThread): ============================================================
+2026-03-08 10:22:04,237 [INFO] pipeline (MainThread): SQL → NoSQL Data Ingestion Pipeline — STARTED
+2026-03-08 10:22:04,237 [INFO] pipeline (MainThread): ============================================================
+2026-03-08 10:22:04,237 [INFO] pipeline (MainThread): Config: batch_size=500  threads=4  retries=5  backoff_base=2s
+2026-03-08 10:22:04,238 [INFO] pipeline (MainThread): No checkpoint found — starting from the beginning.
+2026-03-08 10:22:04,347 [INFO] pipeline.connectors (MainThread): Connected to PostgreSQL (localhost:5432/postgres) on attempt 1.
+2026-03-08 10:22:04,518 [INFO] pipeline.connectors (worker-2): Connected to MongoDB (localhost:27017) on attempt 1.
+2026-03-08 10:22:04,521 [INFO] pipeline.connectors (worker-1): Connected to MongoDB (localhost:27017) on attempt 1.
+2026-03-08 10:22:04,521 [INFO] pipeline.connectors (worker-0): Connected to MongoDB (localhost:27017) on attempt 1.
+2026-03-08 10:22:04,537 [INFO] pipeline.connectors (worker-3): Connected to MongoDB (localhost:27017) on attempt 1.
+2026-03-08 10:22:04,651 [INFO] pipeline.batch (worker-2): Batch 3: wrote 500 records (checkpoint → 11346).
+2026-03-08 10:22:04,666 [INFO] pipeline.batch (worker-0): Batch 1: wrote 500 records (checkpoint → 10446).
+2026-03-08 10:22:04,680 [INFO] pipeline.batch (worker-3): Batch 4: wrote 500 records (checkpoint → 11797).
+2026-03-08 10:22:04,687 [INFO] pipeline.batch (worker-1): Batch 2: wrote 500 records (checkpoint → 10897).
+2026-03-08 10:22:04,702 [INFO] pipeline.batch (worker-0): Batch 6: wrote 500 records (checkpoint → 12697).
+2026-03-08 10:22:04,710 [INFO] pipeline.batch (worker-2): Batch 5: wrote 500 records (checkpoint → 12246).
+2026-03-08 10:22:04,718 [INFO] pipeline.batch (worker-3): Batch 7: wrote 500 records (checkpoint → 13146).
+2026-03-08 10:22:04,723 [INFO] pipeline.batch (worker-1): Batch 8: wrote 500 records (checkpoint → 13597).
+2026-03-08 10:22:04,730 [INFO] pipeline.batch (worker-0): Batch 9: wrote 500 records (checkpoint → 14046).
+2026-03-08 10:22:04,734 [INFO] pipeline.batch (worker-2): Batch 10: wrote 500 records (checkpoint → 14497).
+2026-03-08 10:22:04,740 [INFO] pipeline.batch (worker-3): Batch 11: wrote 500 records (checkpoint → 14947).
+2026-03-08 10:22:04,747 [INFO] pipeline.batch (worker-1): Batch 12: wrote 500 records (checkpoint → 15397).
+2026-03-08 10:22:04,759 [INFO] pipeline.batch (worker-0): Batch 13: wrote 500 records (checkpoint → 15847).
+2026-03-08 10:22:04,770 [INFO] pipeline.batch (worker-2): Batch 14: wrote 500 records (checkpoint → 16297).
+2026-03-08 10:22:04,780 [INFO] pipeline.batch (worker-3): Batch 15: wrote 500 records (checkpoint → 16747).
+2026-03-08 10:22:04,787 [INFO] pipeline.batch (worker-1): Batch 16: wrote 500 records (checkpoint → 17197).
+2026-03-08 10:22:04,791 [INFO] pipeline.batch (worker-0): Batch 17: wrote 500 records (checkpoint → 17647).
+2026-03-08 10:22:04,794 [INFO] pipeline.batch (worker-2): Batch 18: wrote 500 records (checkpoint → 18097).
+2026-03-08 10:22:04,796 [INFO] pipeline.batch (worker-3): Batch 19: wrote 500 records (checkpoint → 18547).
+2026-03-08 10:22:04,814 [INFO] pipeline.batch (worker-1): Batch 20: wrote 500 records (checkpoint → 18998).
+2026-03-08 10:22:04,829 [INFO] pipeline.batch (worker-0): Batch 21: wrote 500 records (checkpoint → 19447).
+2026-03-08 10:22:04,846 [INFO] pipeline.batch (worker-2): Batch 22: wrote 500 records (checkpoint → 19898).
+2026-03-08 10:22:04,860 [INFO] pipeline.batch (worker-3): Batch 23: wrote 500 records (checkpoint → 20346).
+2026-03-08 10:22:04,877 [INFO] pipeline.batch (worker-1): Batch 24: wrote 500 records (checkpoint → 20797).
+2026-03-08 10:22:04,893 [INFO] pipeline.batch (worker-0): Batch 25: wrote 500 records (checkpoint → 21246).
+2026-03-08 10:22:04,909 [INFO] pipeline.batch (worker-2): Batch 26: wrote 500 records (checkpoint → 21697).
+2026-03-08 10:22:04,921 [INFO] pipeline.batch (worker-3): Batch 27: wrote 500 records (checkpoint → 22146).
+2026-03-08 10:22:04,936 [INFO] pipeline.batch (worker-1): Batch 28: wrote 500 records (checkpoint → 22597).
+2026-03-08 10:22:04,951 [INFO] pipeline.batch (worker-0): Batch 29: wrote 500 records (checkpoint → 23046).
+2026-03-08 10:22:04,967 [INFO] pipeline.batch (worker-2): Batch 30: wrote 500 records (checkpoint → 236).
+2026-03-08 10:22:04,982 [INFO] pipeline.batch (worker-3): Batch 31: wrote 500 records (checkpoint → 281).
+2026-03-08 10:22:05,007 [INFO] pipeline.batch (worker-0): Batch 33: wrote 500 records (checkpoint → 371).
+2026-03-08 10:22:05,010 [INFO] pipeline.batch (worker-1): Batch 32: wrote 500 records (checkpoint → 326).
+2026-03-08 10:22:05,025 [INFO] pipeline.batch (worker-2): Batch 34: wrote 500 records (checkpoint → 416).
+2026-03-08 10:22:05,039 [INFO] pipeline.batch (worker-3): Batch 35: wrote 500 records (checkpoint → 461).
+2026-03-08 10:22:05,053 [INFO] pipeline.batch (worker-0): Batch 36: wrote 500 records (checkpoint → 506).
+2026-03-08 10:22:05,066 [INFO] pipeline.batch (worker-1): Batch 37: wrote 500 records (checkpoint → 551).
+2026-03-08 10:22:05,080 [INFO] pipeline.batch (worker-2): Batch 38: wrote 500 records (checkpoint → 5960).
+2026-03-08 10:22:05,096 [INFO] pipeline.batch (worker-3): Batch 39: wrote 500 records (checkpoint → 641).
+2026-03-08 10:22:05,106 [INFO] pipeline.batch (worker-0): Batch 40: wrote 500 records (checkpoint → 6860).
+2026-03-08 10:22:05,118 [INFO] pipeline.batch (worker-1): Batch 41: wrote 500 records (checkpoint → 731).
+2026-03-08 10:22:05,133 [INFO] pipeline.batch (worker-2): Batch 42: wrote 500 records (checkpoint → 7760).
+2026-03-08 10:22:05,151 [INFO] pipeline.batch (worker-3): Batch 43: wrote 500 records (checkpoint → 821).
+2026-03-08 10:22:05,155 [INFO] pipeline.batch (worker-0): Batch 44: wrote 500 records (checkpoint → 8660).
+2026-03-08 10:22:05,167 [INFO] pipeline.batch (worker-1): Batch 45: wrote 500 records (checkpoint → 911).
+2026-03-08 10:22:05,184 [INFO] pipeline (MainThread): No more rows to fetch — all data read from SQL.
+2026-03-08 10:22:05,184 [INFO] pipeline.batch (worker-2): Batch 46: wrote 500 records (checkpoint → 9560).
+2026-03-08 10:22:05,185 [INFO] pipeline.connectors (MainThread): PostgreSQL connection closed.
+2026-03-08 10:22:05,187 [INFO] pipeline.batch (worker-3): Batch 47: wrote 486 records (checkpoint → 9999).
+2026-03-08 10:22:07,173 [INFO] pipeline.connectors (worker-0): MongoDB connection closed.
+2026-03-08 10:22:07,173 [INFO] pipeline.connectors (worker-1): MongoDB connection closed.
+2026-03-08 10:22:07,186 [INFO] pipeline.connectors (worker-2): MongoDB connection closed.
+2026-03-08 10:22:07,202 [INFO] pipeline.connectors (worker-3): MongoDB connection closed.
+2026-03-08 10:22:07,203 [INFO] pipeline (MainThread): ------------------------------------------------------------
+2026-03-08 10:22:07,203 [INFO] pipeline (MainThread): Pipeline COMPLETED SUCCESSFULLY. 23486 records fetched, 23486 records migrated in 3.0s.
+2026-03-08 10:22:07,203 [INFO] pipeline (MainThread): ------------------------------------------------------------
